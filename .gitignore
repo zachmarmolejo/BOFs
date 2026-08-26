@@ -1,0 +1,10 @@
+*.d
+*.o
+*.obj
+*.dll
+*.exe
+*.pdb
+__pycache__/
+.venv/
+chrome-ft/
+*.zip
