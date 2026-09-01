@@ -1,0 +1,11 @@
+*.o
+*.obj
+*.exe
+*.dll
+*.lib
+*.a
+*.pdb
+*.ilk
+*.suo
+.DS_Store
+Thumbs.db
