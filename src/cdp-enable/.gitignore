@@ -1,3 +1,7 @@
+cdp_enable_bof.c
+cdp_enable_iso_bof.c
+beacon.h
+cdp_enable_bof.cna
 *.d
 *.o
 *.obj

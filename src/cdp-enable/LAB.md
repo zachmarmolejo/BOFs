@@ -1,22 +1,23 @@
 # Lab notes
 
-**Scope:** Zach's lab / research only. Do not point this at third-party systems or production browsers you do not own.
+**Scope:** Authorized lab / research only. Do not point this at third-party systems or production browsers you do not own.
 
 Upstream: https://github.com/KingOfTheNOPs/CDP-Enable-BOF
 
 ## Build
 
-Needs mingw on Windows (or a mingw-w64 cross toolchain):
+Clone upstream and copy `cdp_enable_bof.c`, `cdp_enable_iso_bof.c`, `beacon.h`,
+and `cdp_enable_bof.cna` into this directory. Do not commit those files.
 
-```powershell
-mingw32-make
+Needs mingw-w64:
+
+```bash
+make
 ```
 
 Produces `cdp_enable_bof.o` and `cdp_enable_iso_bof.o`. Load `cdp_enable_bof.cna` in Cobalt Strike Script Manager.
 
-This Linux worker did **not** produce those objects.
-
-## Run (his lab)
+## Run (authorized lab)
 
 ```text
 cdp-enable chrome
@@ -37,4 +38,4 @@ If the BOF returns "Failed to resolve symbol signatures", run `scripts/validate_
 ## Chrome 152 status
 
 Existing Chrome signatures still unique-hit Chrome for Testing 152.0.7977.64.
-Edge is untested here.
+Edge 151.0.4129.107 still unique-hits the existing Edge arrays.

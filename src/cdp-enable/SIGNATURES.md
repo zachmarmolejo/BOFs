@@ -6,13 +6,13 @@ Bytes are **not** invented.
 
 ## Chrome 152.0.7977.64 (Chrome for Testing, win64)
 
-Validated off-box (no Chrome on `desktop-b24sa78`). Existing Chrome arrays still unique-hit. See previous commit. Public CFT PDB missing.
+Existing Chrome arrays still unique-hit. Public CFT PDB was not available.
 
-## Edge 151.0.4129.107 (`desktop-b24sa78`)
+## Edge 151.0.4129.107
 
 | Field | Value |
 |---|---|
-| Path | `C:\Program Files (x86)\Microsoft\Edge\Application\151.0.4129.107\msedge.dll` |
+| Module | default-install `msedge.dll` |
 | Size | 342107976 bytes |
 | `SizeOfImage` | `0x147cb000` |
 | Upstream tested | 151.0.4129.101 |
@@ -28,11 +28,12 @@ Masked search of existing arrays in `cdp_enable_bof.c`:
 
 **Conclusion:** Do not change Edge byte arrays for 151.0.4129.107. They still resolve uniquely.
 
-## Build on `desktop-b24sa78`
+## Build
 
 TDM-GCC `x86_64-w64-mingw32-gcc` produced:
 
-- `C:\Users\deadsec\Documents\Security\Lab\cdp-enable-bof\cdp_enable_bof.o` (11491 bytes)
-- `C:\Users\deadsec\Documents\Security\Lab\cdp-enable-bof\cdp_enable_iso_bof.o` (11275 bytes)
+- `cdp_enable_bof.o` (11491 bytes)
+- `cdp_enable_iso_bof.o` (11275 bytes)
 
-Load `cdp_enable_bof.cna` in Cobalt Strike. No Chrome on this box; Edge-only smoke.
+Load `cdp_enable_bof.cna` in Cobalt Strike after copying it from upstream.
+Edge-only smoke; Chrome was not on that host.
