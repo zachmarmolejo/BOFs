@@ -46,6 +46,7 @@ void go(char* args, int len) {
     BSTR bstrInterval = NULL;
     VARIANT varPassword;
     VARIANT vtEmpty;
+    BOOL comInitialized = FALSE;
 
     SYSTEMTIME st;
     FILETIME ft, ftNew;
@@ -111,8 +112,9 @@ void go(char* args, int len) {
     hr = OLE32$CoInitializeEx(NULL, COINIT_MULTITHREADED);
     if (FAILED(hr)) {
         BeaconPrintf(CALLBACK_ERROR, "[-] CoInitializeEx failed: 0x%x\n", hr);
-        return;
+        goto cleanup;
     }
+    comInitialized = TRUE;
 
     // Create Task Service instance
     hr = OLE32$CoCreateInstance(&CLSID_TaskScheduler, NULL, CLSCTX_INPROC_SERVER,
@@ -150,6 +152,8 @@ void go(char* args, int len) {
     if (SUCCEEDED(hr)) {
         bstrAuthor = OleAut32$SysAllocString(L"Microsoft Corporation");
         pRegInfo->lpVtbl->put_Author(pRegInfo, bstrAuthor);
+    } else {
+        BeaconPrintf(CALLBACK_OUTPUT, "[!] Warning: get_RegistrationInfo failed: 0x%x (continuing)\n", hr);
     }
 
     // Set principal (user context)
@@ -157,6 +161,8 @@ void go(char* args, int len) {
     if (SUCCEEDED(hr)) {
         pPrincipal->lpVtbl->put_LogonType(pPrincipal, TASK_LOGON_INTERACTIVE_TOKEN);
         pPrincipal->lpVtbl->put_RunLevel(pPrincipal, TASK_RUNLEVEL_LUA);
+    } else {
+        BeaconPrintf(CALLBACK_OUTPUT, "[!] Warning: get_Principal failed: 0x%x (continuing)\n", hr);
     }
 
     // Set task settings
@@ -265,5 +271,7 @@ cleanup:
     OleAut32$VariantClear(&varPassword);
     OleAut32$VariantClear(&vtEmpty);
 
-    OLE32$CoUninitialize();
+    if (comInitialized) {
+        OLE32$CoUninitialize();
+    }
 }
