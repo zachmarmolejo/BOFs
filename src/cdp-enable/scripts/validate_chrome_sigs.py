@@ -7,7 +7,35 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import pefile
-from find_cdp_inputs import compile_masked_pattern, get_section
+
+# ---------------------------------------------------------------------------
+# Helpers that were originally expected from a find_cdp_inputs module.
+# That module is not shipped in this repo, so the two small utilities it
+# provided are implemented inline here.
+# ---------------------------------------------------------------------------
+
+def compile_masked_pattern(sig: bytes, mask: list) -> bytes:
+    r"""Build a regex pattern from *sig* and *mask*.
+
+    For each byte position, if the corresponding mask value is non-zero the
+    literal byte is emitted; otherwise a wildcard (`.`) is used.  The
+    returned value is a *bytes* pattern suitable for ``re.finditer``.
+    """
+    parts = []
+    for i, b in enumerate(sig):
+        if i < len(mask) and mask[i]:
+            parts.append(re.escape(bytes([b])))
+        else:
+            parts.append(b".")
+    return b"".join(parts)
+
+
+def get_section(pe, name: str):
+    """Return ``(section, raw_data)`` for the PE section named *name*."""
+    for section in pe.sections:
+        if section.Name.rstrip(b"\x00").decode(errors="replace") == name:
+            return section, section.get_data()
+    raise ValueError(f"Section {name!r} not found in PE")
 
 
 def load_uint8_arrays(source: Path):
