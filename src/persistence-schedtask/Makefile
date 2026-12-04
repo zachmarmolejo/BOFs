@@ -1,10 +1,17 @@
 # Use real tabs — do NOT replace with spaces!
+CC=x86_64-w64-mingw32-gcc
+OBJCOPY=objcopy
+CFLAGS=-O2 -c -Wall -Wextra -ffreestanding -fno-builtin -fno-tree-loop-distribute-patterns -fno-asynchronous-unwind-tables -fno-unwind-tables -fno-exceptions -fno-stack-protector
+INCLUDES=-I .
+OUT=taskv2.o
+
 .PHONY: all clean
 
-all: taskv2.o
+all: $(OUT)
 
-taskv2.o: taskv2.c
-	x86_64-w64-mingw32-gcc -c taskv2.c -o taskv2.o
+$(OUT): taskv2.c taskschd.h beacon.h
+	$(CC) $(CFLAGS) -o $@ $< $(INCLUDES)
+	$(OBJCOPY) --remove-section .pdata --remove-section .xdata --remove-section .eh_frame $@
 
 clean:
-	rm -f taskv2.o
+	rm -f $(OUT)
