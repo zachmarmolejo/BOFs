@@ -2,7 +2,7 @@ name: Build BOFs
 
 on:
   push:
-    branches: [main, improvements]
+    branches: [main, improvements, infrastructure]
   pull_request:
     branches: [main]
 
