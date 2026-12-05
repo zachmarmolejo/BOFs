@@ -38,12 +38,42 @@ hunt notes only; it does not ship C sources.
 Requires `x86_64-w64-mingw32-gcc`.
 
 ```bash
-make
+make          # builds all BOF modules
+make clean    # removes all .o artifacts
 ```
 
-Builds `src/persistence-schedtask/taskv2.o` only. The CDP overlay cannot
-compile until you copy upstream C files into `src/cdp-enable` (see that
-module's README). Do not commit those files.
+`make` descends into every `src/<name>/` directory that contains a
+Makefile (except `cdp-enable`, which requires upstream C sources — see
+that module's README).
+
+## Shared Infrastructure
+
+### `include/`
+
+Shared headers that every BOF can use via `-I ../../include`:
+
+| Header | Purpose |
+|---|---|
+| `beacon.h` | Unified CS 4.5 / Havoc 0.7 beacon compatibility header |
+| `bof_common.h` | DFR macro, helper macros (`SAFE_RELEASE`, `BOF_LOG`, `CHECK_HR`), pre-declared KERNEL32/NTDLL/MSVCRT/ADVAPI32 imports |
+| `syscalls.h` | Indirect syscall stubs with runtime SSN resolution (x64) |
+| `bof.mk` | Shared Makefile fragment with hardened compiler and strip flags |
+
+### `template/`
+
+A copy-and-rename starting point for new BOFs, with:
+- `bof_template.c` — `go()` entry, `BeaconDataParse`, cleanup pattern
+- `Makefile` — uses `include/bof.mk`
+- `README.md` — standard documentation sections
+
+### Adding a new BOF
+
+1. Copy `template/` to `src/<your-bof-name>/`.
+2. Rename `bof_template.c` and update `SRC`/`OUT` in the Makefile.
+3. Implement your logic in `go()`.
+4. Add DFR imports for any Win32 functions you call.
+5. Fill in the README (description, usage, arguments, OPSEC notes).
+6. Run `make` from the repo root to verify the build.
 
 ## Related
 
